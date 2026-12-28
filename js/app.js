@@ -66,6 +66,19 @@ document.addEventListener('click', e => {
 });
 $('#news').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('Thanks. The live site will connect this to your mailing list.'); });
 
+/* ── Loader ── the page prepares behind it; `go` is the moment the curtain opens */
+const root = document.documentElement;
+let loading = root.classList.contains('loading');
+const go = loading ? new Promise(r => addEventListener('tmg:go', () => { loading = false; r(); }, { once: true })) : Promise.resolve();
+const seen = im => im.complete && im.naturalWidth ? im.decode?.().catch(() => { }) : new Promise(r => { im.onload = im.onerror = r; });
+async function settle(key, frame) {
+  window.TMG?.page(); await window.TMG?.css; await new Promise(r => setTimeout(r, 30));
+  const top = $$('img', view).filter(i => { const b = i.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0 && b.left < innerWidth && !i.closest('.months'); });
+  Promise.all([document.fonts?.ready, frame, ...top.map(seen)]).then(() => window.TMG?.ready());
+  // Once the first screen is up, quietly fetch what comes next on the home page.
+  go.then(() => setTimeout(() => $$('.months img', view).forEach(i => i.loading = 'eager'), 900));
+}
+
 /* ── Page behaviours ── */
 const nap = () => document.fonts?.ready || Promise.resolve();
 const gl = () => import('./scenes.js');
@@ -86,8 +99,9 @@ function config(root) {
 }
 
 function homePage(root) {
-  const hero = $('#hero', root), L = $$('.mark .L', hero), van = $('.van', hero), ink = $('.ink', hero), copy = $('.hcopy', hero), hl = $$('.hl>span', hero), slit = $('.slit', hero), still = $('.still', hero), oref = $('#oref', hero), state = { t0: S.t };
-  setTimeout(() => $('.drop', hero)?.classList.remove('drop'), 2100);
+  const hero = $('#hero', root), L = $$('.mark .L', hero), van = $('.van', hero), ink = $('.ink', hero), copy = $('.hcopy', hero), hl = $$('.hl>span', hero), slit = $('.slit', hero), still = $('.still', hero), oref = $('#oref', hero), state = { t0: loading ? Infinity : S.t, handoff: loading, hold: loading };
+  const frame = new Promise(r => state.first = r);
+  go.then(() => { if (state.handoff) { state.t0 = S.t; setTimeout(() => state.hold = false, RM ? 0 : 880); } setTimeout(() => $('.drop', hero)?.classList.remove('drop'), 2100); });
   const half = L.length / 2, seed = [[-1, -.9], [-.7, -1.3], [-.4, -1], [-.15, -1.4], [.2, -1.2], [.45, -.95], [.7, -1.35], [.9, -1], [1.1, -.8], [-.9, 1], [-.5, 1.4], [0, 1.1], [.5, 1.5], [.95, 1]];
   let rect = null; const O = () => { const r = oref.getBoundingClientRect(), pr = $('.pin', hero).getBoundingClientRect(); return { x: r.left + r.width / 2 - pr.left, y: r.top + r.height / 2 - pr.top, h: r.height }; };
   if (!RM) scene(hero, ({ pin: p, vh }) => {
@@ -119,7 +133,8 @@ function homePage(root) {
   const turn = $('[data-turn]', root);
   if (!RM) scene(turn.closest('section'), ({ pass }) => { turn.style.transform = `rotate(${lerp(-15, 9, pass)}deg) translateY(${lerp(7, -7, pass)}%)`; });
 
-  gl().then(m => { try { m.heroGL(hero, $('#gl', hero), O, state); hero.classList.add('gl-on'); } catch (e) { hero.classList.add('no-gl'); } }).catch(() => hero.classList.add('no-gl'));
+  gl().then(m => { try { m.heroGL(hero, $('#gl', hero), O, state); hero.classList.add('gl-on'); } catch (e) { hero.classList.add('no-gl'); state.first?.(); } }).catch(() => { hero.classList.add('no-gl'); state.first?.(); });
+  return frame;
 }
 
 function closingFall(root) {
@@ -172,7 +187,8 @@ function render() {
   scrollTo(0, 0); S.y = S.raw = 0;
   nav.classList.toggle('bare', key === 'home'); nav.classList.remove('up');
   $$('nav a', $('#shell')).forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  planks(view); config(view); (key === 'product' ? productPage : SETUP[key])?.(view); wire(view); closingFall(view); tone();
+  planks(view); config(view); const frame = (key === 'product' ? productPage : SETUP[key])?.(view); wire(view, go); closingFall(view); tone();
+  if (loading) settle(key, frame);
   $('#foot').hidden = false;
   const it = id && item(id), buyable = it && it.stock !== false;
   $('#bar').innerHTML = buyable ? `<button type="button" class="btn wide coral" data-add="${id}">Add to cart, ${money(it.price)}${beanIcon}</button>` : `<a class="btn wide coral" href="#subscription">Subscribe from $20 a month${beanIcon}</a>`; nap().then(remeasure);

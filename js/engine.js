@@ -59,10 +59,10 @@ export function split(el) {
   walk(el);
 }
 
-export function wire(root) {
+export function wire(root, when = Promise.resolve()) {
   $$('[data-split]', root).forEach(split);
   io1 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io1.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px', threshold: .05 });
-  $$('[data-split],.rise,.unveil,.pop', root).forEach(e => io1.observe(e));
+  const watch = io1; when.then(() => $$('[data-split],.rise,.unveil,.pop', root).forEach(e => watch.observe(e)));
   if (!RM) $$('[data-par]', root).forEach(el => {
     const k = +el.dataset.par, r = +(el.dataset.rot || 0), par = el.parentElement;
     scene(par, ({ pass }) => { const d = (pass - .5) * 2; el.style.transform = `translate3d(0,${(-d * k * (small() ? 55 : 100)).toFixed(1)}px,0) rotate(${(d * r).toFixed(2)}deg)`; });

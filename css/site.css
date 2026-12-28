@@ -107,7 +107,11 @@ section{position:relative}
 .mark g.L{transform-box:fill-box;transform-origin:center;will-change:transform}
 .mark .obean{transition:opacity .3s}.gl-on .mark .obean{opacity:0}
 .drop .L{animation:drop 1s var(--spring) calc(180ms + var(--k)*48ms) both}
-@keyframes drop{from{transform:translateY(-130%) rotate(var(--r))}}
+/* While the loader is up, the entrance waits. The O stays empty until the bean lands in it. */
+.loading .drop .L,.loading .hero .van{animation-play-state:paused}
+.handoff #gl,.handoff .mark .obean{opacity:0!important}
+#gl{transition:opacity .22s}
+@keyframes drop{from{transform:translateY(-310%) rotate(var(--r))}}
 .hero .van{position:absolute;z-index:3;right:max(-3vw,-60px);bottom:-13.5vw;width:min(45vw,92vh);will-change:transform;animation:drive 1.5s var(--out) .5s both}
 @keyframes drive{from{translate:-120vw 0}}
 .ink{position:absolute;z-index:4;left:0;top:0;width:100px;height:136px;margin:-68px -50px;border-radius:50%;background:var(--espresso);will-change:transform;transform:scale(0)}

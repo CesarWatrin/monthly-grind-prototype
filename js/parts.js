@@ -35,13 +35,13 @@ export const defs = `<svg width="0" height="0" style="position:absolute" aria-hi
 export const blankBag = `<svg class="blank" viewBox="0 0 360 520" fill="none" stroke="#4F120C" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M46 92 74 16h212l28 76v388c0 14-10 24-24 24H70c-14 0-24-10-24-24Z" fill="#FFFAEF"/><path d="M46 92h268M74 16v76M286 16v76M150 16v128l30 26 30-26V16"/><g transform="rotate(20 180 340)"><ellipse cx="180" cy="340" rx="62" ry="86" fill="#F26468"/><path d="M168 280c-22 40 40 74 20 122"/></g></svg>`;
 
 export const packs = (list, cls = '') => `<div class="rail" tabindex="0" role="region" aria-label="Coffees, scroll sideways" data-cursor="Drag">${list.map(c => `
-  <a class="pk ${c.stock ? '' : 'gone'} ${cls}" href="#p-${c.id}" draggable="false"><div class="st"><img src="img/bag-${c.id}.webp" alt="${c.roaster} ${c.name}, coffee pack" style="--h:${c.h}" draggable="false"></div>
+  <a class="pk ${c.stock ? '' : 'gone'} ${cls}" href="#p-${c.id}" draggable="false"><div class="st"><img src="img/bag-${c.id}.webp" alt="${c.roaster} ${c.name}, coffee pack" style="--h:${c.h}" loading="lazy" draggable="false"></div>
   <div class="tag"><span>${c.roaster}</span><b>${c.name}</b><span>${c.stock ? money(c.price) : 'Sold out'}</span></div></a>`).join('')}</div>`;
 export const arrows = `<div class="arrows"><button type="button" aria-label="Previous">${arrow(-1)}</button><button type="button" aria-label="Next">${arrow(1)}</button></div>`;
 
 export const board = (plans, on) => `<div class="board" role="radiogroup" aria-label="Bags per month"><h3>${lb('Bags a month')}</h3>${plans.map(p => `<button type="button" role="radio" aria-checked="${p.id === on}" data-plan="${p.id}"><span>${lb(p.name)}<em>${lb(p.bags + (p.bags > 1 ? ' bags' : ' bag'))}</em></span>${lb(money(p.price) + '.00')}</button>`).join('')}<div class="bfoot">${lb('Skip or cancel anytime')}</div></div>`;
 
-export const stage = n => `<div class="stage" data-stage>${[0, 1, 2].map(i => `<img src="img/bag-fidel.webp" alt="${i ? '' : 'This month’s coffee bag'}">`).join('')}</div>`;
+export const stage = n => `<div class="stage" data-stage>${[0, 1, 2].map(i => `<img src="img/bag-fidel.webp" alt="${i ? '' : 'This month’s coffee bag'}" loading="lazy">`).join('')}</div>`;
 export function setStage(el, n) {
   const P = { 1: [[0, 0, 1]], 2: [[-21, -5, .92], [21, 5, .92]], 3: [[-41, -8, .82], [41, 8, .82], [0, 0, .98]] }[n];
   [...el.children].forEach((im, i) => { const p = P[i]; im.style.transform = p ? `translateX(calc(-50% + ${p[0] * (innerWidth < 800 ? .82 : 1)}%)) rotate(${p[1]}deg) scale(${p[2]})` : 'translateX(-50%) translateY(20%) scale(.3)'; im.style.opacity = p ? 1 : 0; im.style.zIndex = p && p[0] === 0 ? 2 : 1; });

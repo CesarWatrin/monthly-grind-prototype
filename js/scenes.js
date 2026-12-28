@@ -34,12 +34,12 @@ export function heroGL(section, canvas, target, state) {
   sc.add(dust);
 
   const o = scene(section, ({ pin, vis, dt }) => {
-    const p = RM ? 0 : pin; tune(dt);
+    const p = RM ? 0 : pin; if (!state.hold) tune(dt);
     canvas.style.visibility = vis && p < .995 ? 'visible' : 'hidden';
     if (!vis || p >= .995) return;
     const vw = innerWidth, vh = canvas.clientHeight || innerHeight, u = WH / vh, asp = vw / vh, t = S.t;
     const q = target();                                      // where the logo's O sits, in px
-    const land = RM ? 1 : outE(clamp((t - state.t0 - .5) / 1.1));
+    const land = RM || state.handoff ? 1 : outE(clamp((t - state.t0 - .5) / 1.1));
     const x0 = (q.x - vw / 2) * u, y0 = -(q.y - vh / 2) * u + (1 - land) * 3.2, s0 = q.h * u / 2 * 1.06;
     const x1 = small() ? .18 : WH * asp * .235, y1 = small() ? -.86 : -.05, s1 = small() ? .8 : 1.42;
     const a = map(p, .06, .44, 0, 1, io), b = map(p, .76, .985, 0, 1);
@@ -70,7 +70,9 @@ export function heroGL(section, canvas, target, state) {
       });
       dust.instanceMatrix.needsUpdate = true;
     }
+    if (state.hold && !state.first) return;   // one warm-up frame behind the loader, then wait for the bean
     r.render(sc, cam);
+    if (state.first) { state.first(); state.first = null; }
   });
   o.off = off;
 }

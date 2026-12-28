@@ -12,7 +12,7 @@ export const home = () => `
   <div class="mark">${heroMark()}</div>
   <img class="van" src="img/van-side.webp" alt="The Monthly Grind’s turquoise and white Ford Econoline coffee van" fetchpriority="high">
   <div class="ink"></div>
-  <canvas id="gl" aria-hidden="true"></canvas><img class="still" src="img/bean-d.webp" alt="">
+  <canvas id="gl" aria-hidden="true"></canvas><img class="still" src="img/bean-d.webp" alt="" loading="lazy">
   <div class="hcopy"><h1>Better beans. Better stories. Delivered monthly.</h1>
     <div class="row">${go('#subscription', 'Discover the subscription')}<a class="tlink" href="#roaster">Meet this month’s roaster</a></div></div>
   <div class="hnext"><h2 class="xxl"><span class="hl"><span>A new</span></span><br><span class="hl"><span>roaster</span></span><br><span class="hl"><span>every</span></span><br><span class="hl"><span>month.</span></span></h2>
@@ -21,7 +21,7 @@ export const home = () => `
 </div></section>
 
 <section class="months" data-nav="dark" aria-label="Previous roasters, month by month"><div class="pin"><div class="track">
-  ${PICKS.map((c, i) => `<article class="mo" style="--c:${c.c};--i:${c.i};--fs:${[23.5, 31, 35, 30, 38][i]}"><div class="name" aria-hidden="true">${MONTHS[i]}</div><img class="bag" style="--h:${c.h}" src="img/bag-${c.id}.webp" alt="${c.roaster} ${c.name}">
+  ${PICKS.map((c, i) => `<article class="mo" style="--c:${c.c};--i:${c.i};--fs:${[23.5, 31, 35, 30, 38][i]}"><div class="name" aria-hidden="true">${MONTHS[i]}</div><img class="bag" style="--h:${c.h}" src="img/bag-${c.id}.webp" alt="${c.roaster} ${c.name}" loading="lazy">
     <div class="who"><p class="small"><b>${MONTHS[i]}</b></p><h3 class="m">${c.roaster}</h3><p>${c.name}</p></div>
     <div class="taste"><p class="s disp">${c.notes.join(', ')}</p><p class="small">${c.specs.Origin || (c.specs.Roast ? c.specs.Roast + ' roast' : c.specs.Size)}</p></div></article>`).join('')}
   <article class="mo next"><div class="q"><h3 class="xl">Next month is a surprise.</h3><p class="lead">You choose how many bags. We choose the roaster. That is the whole subscription.</p>${go('#subscription', 'Get the next one', 'coral')}</div>${blankBag}</article>
@@ -30,7 +30,7 @@ export const home = () => `
 <section class="feat dark" data-nav="light" aria-labelledby="rm">
   <div class="top"><h2 class="m" id="rm">Roaster of the month</h2><p class="s disp">Little Rock, Arkansas</p></div>
   <div class="big"><span class="a" data-par="-.5">Fidel</span><span class="z" data-par=".7">&amp; Co</span>
-    <img class="bag" src="img/bag-fidel.webp" alt="Blue pouch of Fidel & Co Cafecito Blend" data-turn>
+    <img class="bag" src="img/bag-fidel.webp" alt="Blue pouch of Fidel & Co Cafecito Blend" loading="lazy" data-turn>
     ${sticker('Dark cherry', 'pop', 'style="left:3%;bottom:9%"')}${sticker('Stone fruit', 'pop', 'style="right:4%;top:9%;--k:2"')}${sticker('Caramel', 'pop', 'style="left:30%;top:2%;--k:4"')}</div>
   <div class="cols">
     <div><h3 class="l" data-split>Two friends from El Salvador, one coffee farm.</h3></div>
@@ -64,7 +64,7 @@ export const home = () => `
 ${closing()}`;
 
 export function closing() {
-  return `<section class="end" data-nav="dark" id="end"><canvas aria-hidden="true"></canvas><img class="rain" src="img/bean-a.webp" alt="" style="left:4%;top:12%"><img class="rain" src="img/bean-c.webp" alt="" style="right:5%;bottom:10%"><img class="rain" src="img/bean-b.webp" alt="" style="right:14%;top:8%;width:8vw">
+  return `<section class="end" data-nav="dark" id="end"><canvas aria-hidden="true"></canvas><img class="rain" src="img/bean-a.webp" alt="" loading="lazy" style="left:4%;top:12%"><img class="rain" src="img/bean-c.webp" alt="" loading="lazy" style="right:5%;bottom:10%"><img class="rain" src="img/bean-b.webp" alt="" loading="lazy" style="right:14%;top:8%;width:8vw">
   <div><h2 class="xxl" data-split>Your coffee adventure starts here.</h2><p class="lead">From $20 a month. Skip or cancel anytime.</p>${go('#subscription', 'Start with one bag')}</div></section>`;
 }
 
