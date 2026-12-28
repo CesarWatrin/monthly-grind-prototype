@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Monthly Grind prototype</title>
+<meta name="claude:search" content="Interactive website prototype for The Monthly Grind, a specialty coffee subscription. Six linked pages: home, subscription with a bag picker, roaster of the month article, our story, shop and product, with a working cart. Cream, coral and turquoise, a 3D coffee bean that leaves the logo on scroll, and a vintage coffee van. Also called a mockup or e-commerce redesign.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6ECDA">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="shell"></div>
+<main id="view"></main>
+<footer class="foot dark" id="foot" hidden></footer>
+<script>
+// Online: readable ES modules. Opened from disk (file://), browsers block modules, so load the
+// single-file build of the same code instead. Rebuild it after any change in js/:
+// npx esbuild js/app.js --bundle --format=iife --alias:three=./vendor/three.module.min.js --outfile=js/local-build.js
+{ const s = document.createElement('script');
+  if (location.protocol === 'file:') s.src = 'js/local-build.js'; else { s.type = 'module'; s.src = 'js/app.js'; }
+  document.body.append(s); }
+</script>
+</body>
+</html>
