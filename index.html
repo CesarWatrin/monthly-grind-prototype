@@ -35,6 +35,8 @@ html.loading{overflow:hidden}
 <script>
 {
   const h = document.documentElement, el = i => document.getElementById(i), local = location.protocol === 'file:';
+  // A refresh starts again from the top, so the opening always plays on the right screen.
+  history.scrollRestoration = 'manual'; scrollTo(0, 0);
   const home = /^#?(home)?$/.test(location.hash), layers = el('lw').children, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ROAST = calm ? 600 : 2000;   // shortest roast, in ms: raise it to show the bean longer
   let got = 0, all = 0, shown = 0, ready = false, over = false;
@@ -77,7 +79,7 @@ html.loading{overflow:hidden}
 
   function leave() {
     const box = el('lb'), w = el('lw'), o = document.getElementById('oref'), end = () => { el('load')?.remove(); h.classList.remove('go', 'lift'); };
-    h.classList.remove('loading'); dispatchEvent(new Event('tmg:go'));
+    scrollTo(0, 0); h.classList.remove('loading'); dispatchEvent(new Event('tmg:go'));
     if (calm || !o) {                       // other pages: the screen lifts like a blind
       h.classList.remove('handoff'); h.classList.add(calm ? 'go' : 'lift'); if (calm) box.style.opacity = 0; setTimeout(end, 800); return;
     }
